@@ -1,0 +1,242 @@
+{% extends "base.twig" %}
+
+{% block title %}Sign Up - TicketApp{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1 class="auth-title">Create Account</h1>
+                    <p class="auth-description">Join TicketApp and start managing your tickets</p>
+                </div>
+                
+                <form id="signupForm" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            class="form-input" 
+                            placeholder="John Doe"
+                            required
+                            aria-required="true"
+                        >
+                        <span class="form-error" id="name-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="you@example.com"
+                            required
+                            aria-required="true"
+                        >
+                        <span class="form-error" id="email-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Minimum 6 characters"
+                            required
+                            aria-required="true"
+                        >
+                        <span class="form-error" id="password-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword" 
+                            class="form-input" 
+                            placeholder="Re-enter your password"
+                            required
+                            aria-required="true"
+                        >
+                        <span class="form-error" id="confirmPassword-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="terms" id="terms" class="checkbox-input" required>
+                            <span>I agree to the <a href="#terms" class="auth-link">Terms & Conditions</a></span>
+                        </label>
+                        <span class="form-error" id="terms-error"></span>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Create Account
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="/auth/login.html" class="auth-link">Login</a></p>
+                </div>
+            </div>
+            
+            <div class="auth-info">
+                <div class="info-card">
+                    <h3>Get Started</h3>
+                    <ul class="info-list">
+                        <li>✓ Free forever account</li>
+                        <li>✓ Unlimited tickets</li>
+                        <li>✓ Team collaboration</li>
+                        <li>✓ 24/7 support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const signupForm = document.getElementById('signupForm');
+    
+    // Check if already logged in
+    if (localStorage.getItem('ticketapp_session')) {
+        window.location.href = '/dashboard.html';
+        return;
+    }
+    
+    signupForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Clear previous errors
+        clearFormErrors();
+        
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+        const terms = document.getElementById('terms').checked;
+        
+        // Validate form
+        let isValid = true;
+        
+        if (!name) {
+            showFieldError('name', 'Name is required');
+            isValid = false;
+        } else if (name.length < 2) {
+            showFieldError('name', 'Name must be at least 2 characters');
+            isValid = false;
+        }
+        
+        if (!email) {
+            showFieldError('email', 'Email is required');
+            isValid = false;
+        } else if (!isValidEmail(email)) {
+            showFieldError('email', 'Please enter a valid email address');
+            isValid = false;
+        }
+        
+        if (!password) {
+            showFieldError('password', 'Password is required');
+            isValid = false;
+        } else if (password.length < 6) {
+            showFieldError('password', 'Password must be at least 6 characters');
+            isValid = false;
+        }
+        
+        if (!confirmPassword) {
+            showFieldError('confirmPassword', 'Please confirm your password');
+            isValid = false;
+        } else if (password !== confirmPassword) {
+            showFieldError('confirmPassword', 'Passwords do not match');
+            isValid = false;
+        }
+        
+        if (!terms) {
+            showFieldError('terms', 'You must agree to the terms and conditions');
+            isValid = false;
+        }
+        
+        if (!isValid) {
+            return;
+        }
+        
+        // Simulate account creation
+        const session = {
+            user: {
+                email: email,
+                name: name,
+                id: 'user_' + Date.now()
+            },
+            token: 'token_' + Date.now(),
+            timestamp: new Date().toISOString()
+        };
+        
+        localStorage.setItem('ticketapp_session', JSON.stringify(session));
+        showToast('Account created successfully! Redirecting...', 'success');
+        
+        setTimeout(() => {
+            window.location.href = '/dashboard.html';
+        }, 1500);
+    });
+    
+    // Real-time validation
+    document.getElementById('email').addEventListener('blur', function() {
+        const email = this.value.trim();
+        if (email && !isValidEmail(email)) {
+            showFieldError('email', 'Please enter a valid email address');
+        } else {
+            clearFieldError('email');
+        }
+    });
+    
+    document.getElementById('confirmPassword').addEventListener('input', function() {
+        const password = document.getElementById('password').value;
+        if (this.value && this.value !== password) {
+            showFieldError('confirmPassword', 'Passwords do not match');
+        } else {
+            clearFieldError('confirmPassword');
+        }
+    });
+    
+    document.getElementById('password').addEventListener('input', function() {
+        if (this.value) {
+            clearFieldError('password');
+        }
+    });
+});
+
+function showFieldError(fieldId, message) {
+    const input = document.getElementById(fieldId);
+    const errorSpan = document.getElementById(fieldId + '-error');
+    
+    if (input) input.classList.add('error');
+    if (errorSpan) errorSpan.textContent = message;
+}
+
+function clearFieldError(fieldId) {
+    const input = document.getElementById(fieldId);
+    const errorSpan = document.getElementById(fieldId + '-error');
+    
+    if (input) input.classList.remove('error');
+    if (errorSpan) errorSpan.textContent = '';
+}
+
+function clearFormErrors() {
+    const errorSpans = document.querySelectorAll('.form-error');
+    const inputs = document.querySelectorAll('.form-input');
+    
+    errorSpans.forEach(span => span.textContent = '');
+    inputs.forEach(input => input.classList.remove('error'));
+}
+</script>
+{% endblock %}

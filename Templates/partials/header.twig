@@ -1,0 +1,77 @@
+<header class="navbar">
+    <div class="container">
+        <div class="navbar-content">
+            <div class="navbar-brand">
+                <a href="/" class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="32" height="32" rx="8" fill="#2563eb"/>
+                        <path d="M8 12h16M8 16h16M8 20h10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <span>TicketApp</span>
+                </a>
+            </div>
+            
+            <button class="navbar-toggle" id="navbarToggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="navbar-menu" id="navbarMenu">
+                <ul class="navbar-nav">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li id="dashboardLink" style="display: none;"><a href="/dashboard.html" class="nav-link">Dashboard</a></li>
+                    <li id="authLinks">
+                        <a href="/auth/login.html" class="nav-link">Login</a>
+                    </li>
+                    <li id="logoutLink" style="display: none;">
+                        <button onclick="handleLogout()" class="nav-link btn-text">Logout</button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Toggle mobile menu
+    const navbarToggle = document.getElementById('navbarToggle');
+    const navbarMenu = document.getElementById('navbarMenu');
+    
+    if (navbarToggle) {
+        navbarToggle.addEventListener('click', function() {
+            navbarMenu.classList.toggle('active');
+            navbarToggle.classList.toggle('active');
+        });
+    }
+    
+    // Update navigation based on auth status
+    updateNavigation();
+});
+
+function updateNavigation() {
+    const isAuthenticated = localStorage.getItem('ticketapp_session');
+    const dashboardLink = document.getElementById('dashboardLink');
+    const authLinks = document.getElementById('authLinks');
+    const logoutLink = document.getElementById('logoutLink');
+    
+    if (isAuthenticated) {
+        if (dashboardLink) dashboardLink.style.display = 'block';
+        if (authLinks) authLinks.style.display = 'none';
+        if (logoutLink) logoutLink.style.display = 'block';
+    } else {
+        if (dashboardLink) dashboardLink.style.display = 'none';
+        if (authLinks) authLinks.style.display = 'block';
+        if (logoutLink) logoutLink.style.display = 'none';
+    }
+}
+
+function handleLogout() {
+    localStorage.removeItem('ticketapp_session');
+    showToast('Logged out successfully', 'success');
+    setTimeout(() => {
+        window.location.href = '/';
+    }, 1000);
+}
+</script>

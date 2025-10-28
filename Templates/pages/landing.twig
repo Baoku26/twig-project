@@ -1,0 +1,103 @@
+{% extends "base.twig" %}
+
+{% block title %}TicketApp - Manage Your Workflow Effortlessly{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">Welcome to TicketApp</h1>
+                <p class="hero-description">
+                    Manage your workflow effortlessly with our all-in-one ticket management system. 
+                    Track issues, collaborate with your team, and boost productivity.
+                </p>
+                <div class="hero-buttons">
+                    <a href="/auth/login.html" class="btn btn-primary btn-lg">Login</a>
+                    <a href="/auth/signup.html" class="btn btn-secondary btn-lg">Get Started</a>
+                </div>
+            </div>
+            
+            <div class="hero-decoration">
+                <div class="circle circle-1"></div>
+                <div class="circle circle-2"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Wave Background -->
+    <div class="wave-container">
+        <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0 0L60 10C120 20 240 40 360 46.7C480 53 600 47 720 43.3C840 40 960 40 1080 46.7C1200 53 1320 67 1380 73.3L1440 80V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0V0Z" fill="#2563eb" fill-opacity="0.1"/>
+        </svg>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose TicketApp?</h2>
+            <p class="section-description">Everything you need to manage tickets efficiently</p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="20" fill="#2563eb" fill-opacity="0.1"/>
+                        <path d="M24 16v16M16 24h16" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Create Tickets</h3>
+                <p class="feature-description">
+                    Quickly log and track new issues with an intuitive interface. 
+                    Add detailed descriptions and set priorities instantly.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="20" fill="#22c55e" fill-opacity="0.1"/>
+                        <path d="M34 18L22 30l-6-6" stroke="#22c55e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Manage Status</h3>
+                <p class="feature-description">
+                    Update and monitor progress with clear status indicators. 
+                    Track tickets from open to completion effortlessly.
+                </p>
+            </div>
+            
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="20" fill="#f59e0b" fill-opacity="0.1"/>
+                        <circle cx="18" cy="20" r="4" stroke="#f59e0b" stroke-width="2"/>
+                        <circle cx="30" cy="20" r="4" stroke="#f59e0b" stroke-width="2"/>
+                        <path d="M14 32c0-5.5 4.5-10 10-10s10 4.5 10 10" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Collaborate</h3>
+                <p class="feature-description">
+                    Keep your team in sync with real-time updates. 
+                    Share information and resolve issues faster together.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2 class="cta-title">Ready to Get Started?</h2>
+            <p class="cta-description">Join thousands of teams already using TicketApp</p>
+            <a href="/auth/signup.html" class="btn btn-primary btn-lg">Create Free Account</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,180 @@
+{% extends "base.twig" %}
+
+{% block title %}Login - TicketApp{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h1 class="auth-title">Welcome Back</h1>
+                    <p class="auth-description">Login to access your dashboard</p>
+                </div>
+                
+                <form id="loginForm" class="auth-form" novalidate>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="you@example.com"
+                            required
+                            aria-required="true"
+                        >
+                        <span class="form-error" id="email-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input" 
+                            placeholder="Enter your password"
+                            required
+                            aria-required="true"
+                        >
+                        <span class="form-error" id="password-error"></span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="remember" class="checkbox-input">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        Login
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="/auth/signup.html" class="auth-link">Sign up</a></p>
+                </div>
+            </div>
+            
+            <div class="auth-info">
+                <div class="info-card">
+                    <h3>Test Credentials</h3>
+                    <p>Email: <code>user@example.com</code></p>
+                    <p>Password: <code>123456</code></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const loginForm = document.getElementById('loginForm');
+    
+    // Check if already logged in
+    if (localStorage.getItem('ticketapp_session')) {
+        window.location.href = '/dashboard.html';
+        return;
+    }
+    
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // Clear previous errors
+        clearFormErrors();
+        
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        
+        // Validate form
+        let isValid = true;
+        
+        if (!email) {
+            showFieldError('email', 'Email is required');
+            isValid = false;
+        } else if (!isValidEmail(email)) {
+            showFieldError('email', 'Please enter a valid email address');
+            isValid = false;
+        }
+        
+        if (!password) {
+            showFieldError('password', 'Password is required');
+            isValid = false;
+        } else if (password.length < 6) {
+            showFieldError('password', 'Password must be at least 6 characters');
+            isValid = false;
+        }
+        
+        if (!isValid) {
+            return;
+        }
+        
+        // Simulate authentication
+        if (email === 'user@example.com' && password === '123456') {
+            const session = {
+                user: {
+                    email: email,
+                    name: 'Demo User',
+                    id: '1'
+                },
+                token: 'demo_token_' + Date.now(),
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('ticketapp_session', JSON.stringify(session));
+            showToast('Login successful! Redirecting...', 'success');
+            
+            setTimeout(() => {
+                window.location.href = '/dashboard.html';
+            }, 1500);
+        } else {
+            showToast('Invalid credentials. Please try again.', 'error');
+        }
+    });
+    
+    // Real-time validation
+    document.getElementById('email').addEventListener('blur', function() {
+        const email = this.value.trim();
+        if (email && !isValidEmail(email)) {
+            showFieldError('email', 'Please enter a valid email address');
+        } else {
+            clearFieldError('email');
+        }
+    });
+    
+    document.getElementById('password').addEventListener('input', function() {
+        if (this.value) {
+            clearFieldError('password');
+        }
+    });
+});
+
+function showFieldError(fieldId, message) {
+    const input = document.getElementById(fieldId);
+    const errorSpan = document.getElementById(fieldId + '-error');
+    
+    input.classList.add('error');
+    errorSpan.textContent = message;
+}
+
+function clearFieldError(fieldId) {
+    const input = document.getElementById(fieldId);
+    const errorSpan = document.getElementById(fieldId + '-error');
+    
+    input.classList.remove('error');
+    errorSpan.textContent = '';
+}
+
+function clearFormErrors() {
+    const errorSpans = document.querySelectorAll('.form-error');
+    const inputs = document.querySelectorAll('.form-input');
+    
+    errorSpans.forEach(span => span.textContent = '');
+    inputs.forEach(input => input.classList.remove('error'));
+}
+</script>
+{% endblock %}
